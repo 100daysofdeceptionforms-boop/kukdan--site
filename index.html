@@ -3001,8 +3001,7 @@ async function installApp(){
 }
 function installBar(){
   if(isStandalone()){LS.set('mj-noinstall',1);return null}
-  if(LS.get('mj-noinstall')||window.innerWidth>900)return null;
-  try{if(sessionStorage.getItem('mj-banner-x'))return null}catch(e){}
+  if(LS.get('mj-noinstall'))return null;
   const b=el('div','installbar');
   const im=document.createElement('img');im.src='icon-192.png';im.alt='';
   const t=el('div','t');t.append(el('b','','앱처럼 쓰기'),el('span','','홈 화면에 추가하면 주소창 없이 꽉 찬 화면으로 열려요.'));
