@@ -1028,7 +1028,17 @@ const OBS={childList:true,subtree:true,characterData:true};
 let I18N={cache:LS.get('mj-i18n5')||{},busy:{},timer:null,mo:null};
 S.lang=LS.get('mj-lang')||'ko';
 function needsTr(m){return /[가-힣]/.test(m)&&(m.length>=2||trOf(m)!==undefined)}
-function trOf(m){const c=I18N.cache[S.lang];return c?c[m]:undefined}
+const PAT_TR=[
+ [/^방금$/,{en:'Just now',ja:'たった今',zh:'刚刚'}],
+ [/^(\d+)분$/,{en:'$1m',ja:'$1分',zh:'$1分钟'}],
+ [/^(\d+)시간$/,{en:'$1h',ja:'$1時間',zh:'$1小时'}],
+ [/^(\d+)일$/,{en:'$1d',ja:'$1日',zh:'$1天'}],
+ [/^(\d+)분 남음$/,{en:'$1m left',ja:'残り$1分',zh:'剩余$1分钟'}],
+ [/^(\d+)시간 남음$/,{en:'$1h left',ja:'残り$1時間',zh:'剩余$1小时'}],
+ [/^(\d+)일 남음$/,{en:'$1d left',ja:'残り$1日',zh:'剩余$1天'}]
+];
+function patTr(m){const L=S.lang;for(const [re,t] of PAT_TR){const mm=m.match(re);if(mm&&t[L])return t[L].replace(/\$1/g,mm[1])}return undefined}
+function trOf(m){const c=I18N.cache[S.lang];const v=c?c[m]:undefined;return v!==undefined?v:patTr(m)}
 function applyI18n(){
   const miss=new Set();
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -1540,7 +1550,9 @@ N : 새 게시물 쓰기	N: write a new post	N：新規投稿を書く	N：写�
 / : 검색창으로 가기	/: go to search	/：検索欄へ移動	/：转到搜索框
 5. 게시물 아래 버튼	5. Buttons below posts	5. 投稿の下のボタン	5. 帖子下方的按钮
 에서 알림을 켜요.	Turn on notifications in	で通知をオンにします。	中开启通知。
-에서 켤 수 있어요.	You can turn it on in	でオンにできます。	中开启。`;
+에서 켤 수 있어요.	You can turn it on in	でオンにできます。	中开启。
+올릴 때마다 닉네임이 무작위로 바뀌어요 · 내 글 비밀번호 ✓	Nickname changes randomly with each post · My post password ✓	投稿するたびにニックネームがランダムに変わります · 投稿用パスワード ✓	每次发帖昵称都会随机变化 · 我的帖子密码 ✓
+올릴 때마다 닉네임이 무작위로 바뀌어요 · 처음 올릴 때 내 글 비밀번호를 만들어요	Nickname changes randomly with each post · You'll create your post password the first time you post	投稿するたびにニックネームがランダムに変わります · 初めて投稿するときに投稿用パスワードを作成します	每次发帖昵称都会随机变化 · 首次发帖时创建我的帖子密码`;
 (function(){
   const rows=I18N_BUILTIN_TSV.split('\n').map(l=>l.split('\t')).filter(r=>r.length===4);
   ['en','ja','zh'].forEach((lang,i)=>{
