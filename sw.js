@@ -2,7 +2,7 @@
  * - 화면 파일을 저장해 두고 빨리 열어요. (글·쪽지 같은 데이터는 저장하지 않아요)
  * - 휴대폰 알림을 받아서 보여 주고, 누르면 그 글이나 쪽지로 열어요.
  */
-const VER = 'kd-app-v15';
+const VER = 'kd-app-v17';
 const SHELL = ['./', './index.html', './manifest.json', './bg_1930.jpg', './cast_hero.jpg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './av_a0.jpg?v=3', './av_a1.jpg?v=3', './av_a2.jpg?v=3', './av_a3.jpg?v=3', './av_a4.jpg?v=3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
