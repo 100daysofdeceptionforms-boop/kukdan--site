@@ -1025,7 +1025,7 @@ function pickFile(accept,multiple){
 /* ---------- 번역 (한국어 → 영어·일본어·중국어) ---------- */
 const LANGS=[['ko','한국어'],['en','English'],['ja','日本語'],['zh','中文']];
 const OBS={childList:true,subtree:true,characterData:true};
-let I18N={cache:LS.get('mj-i18n3')||{},busy:{},timer:null,mo:null};
+let I18N={cache:LS.get('mj-i18n5')||{},busy:{},timer:null,mo:null};
 S.lang=LS.get('mj-lang')||'ko';
 function needsTr(m){return /[가-힣]/.test(m)&&(m.length>=2||trOf(m)!==undefined)}
 function trOf(m){const c=I18N.cache[S.lang];return c?c[m]:undefined}
@@ -1067,7 +1067,7 @@ function queueTr(list){
       if(!j||!j.ok||!j.map)throw new Error('tr');
       I18N.cache[lang]=I18N.cache[lang]||{};
       Object.keys(j.map).forEach(k=>{I18N.cache[lang][k]=j.map[k]});
-      LS.set('mj-i18n3',I18N.cache);
+      LS.set('mj-i18n5',I18N.cache);
       scheduleI18n();
     }).catch(()=>{chunk.forEach(m=>{delete I18N.busy[lang+'\n'+m]})});
   }
@@ -1145,8 +1145,8 @@ const I18N_BUILTIN_TSV=`홈	Home	ホーム	首页
 지금 뜨는 이야기	Trending now	いまのトレンド	正在流行
 팔로우 추천	Who to follow	おすすめユーザー	推荐关注
 더 보기	Show more	さらに表示	显示更多
-국단이 특전 아이디어 수다방	Miljeong Sudabang	密偵おしゃべり部屋	密探聊天室
-국단이 특전 아이디어 수다방 검색	Search Miljeong Sudabang	密偵おしゃべり部屋を検索	搜索密探聊天室
+국단이 특전 아이디어 수다방	Special Features Idea Chat	特典アイデア掲示板	特典创意交流区
+국단이 특전 아이디어 수다방 검색	Search Special Features Idea Chat	特典アイデア掲示板を検索	搜索特典创意交流区
 100일의 거짓말 · 국단이 전용	100 Days of Deception · Members only	100日の嘘 · 密偵専用	百日谎言 · 密探专用
 100일의 거짓말 블루레이 · 국단이 전용	100 Days of Deception Blu-ray · Members only	100日の嘘 ブルーレイ · 密偵専用	百日谎言 蓝光 · 密探专用
 팔로우	Follow	フォローする	关注
@@ -1315,7 +1315,6 @@ function prefetchLang(lang){
   const c=I18N.cache[lang]||{};
   const todo=I18N_KEYS.filter(m=>needsTr(m)&&c[m]===undefined&&!I18N.busy[lang+'\n'+m]);
   if(!todo.length)return;
-  if(todo.length>40)toast(lang==='en'?'Loading translations…':lang==='ja'?'翻訳を読み込んでいます…':'正在加载翻译…');
   queueTr(todo);
 }
 
@@ -2750,7 +2749,10 @@ const APP={prompt:null};
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+  /* 새 버전이 설치되면 열려 있는 화면을 자동으로 한 번 새로고침해요 (이전에 열어 둔 적이 있을 때만) */
+  const hadSW=!!navigator.serviceWorker.controller;let swReloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!swReloaded){swReloaded=true;location.reload()}});
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{})}).catch(()=>{})});
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e});
 window.addEventListener('appinstalled',()=>{APP.prompt=null;LS.set('mj-noinstall',1);toast('국단이 특전 아이디어 수다방 앱을 설치했어요! 홈 화면에서 열어 보세요.');const b=document.querySelector('.installbar');if(b)b.remove()});
@@ -2759,11 +2761,13 @@ async function installApp(){
   showInstallGuide();
 }
 function installBar(){
-  if(isStandalone()||LS.get('mj-noinstall')||window.innerWidth>900)return null;
+  if(isStandalone()){LS.set('mj-noinstall',1);return null}
+  if(LS.get('mj-noinstall')||window.innerWidth>900)return null;
+  try{if(sessionStorage.getItem('mj-banner-x'))return null}catch(e){}
   const b=el('div','installbar');
   const im=document.createElement('img');im.src='icon-192.png';im.alt='';
   const t=el('div','t');t.append(el('b','','앱처럼 쓰기'),el('span','','홈 화면에 추가하면 주소창 없이 꽉 찬 화면으로 열려요.'));
-  b.append(im,t,btn('btn xs','추가 방법',()=>installApp()),iconBtn('x','다시 보지 않기',()=>{LS.set('mj-noinstall',1);b.remove()},'x2'));
+  b.append(im,t,btn('btn xs','추가 방법',()=>installApp()),iconBtn('x','닫기',()=>{try{sessionStorage.setItem('mj-banner-x','1')}catch(e){}b.remove()},'x2'));
   return b;
 }
 function showInstallGuide(){
@@ -2785,11 +2789,11 @@ function showInstallGuide(){
       step(4,['홈 화면에 생긴 아이콘을 눌러 열면 주소창 없이 앱처럼 열려요.']);
       b.append(el('p','mu','홈 화면 아이콘이 예전 아이콘으로 보이면, 지운 뒤 위 순서대로 다시 추가해 주세요.'));
     }else if(/SamsungBrowser/.test(navigator.userAgent)){
-      step(1,['삼성 인터넷 화면 아래 오른쪽의 ',B('≡ 메뉴'),'(줄 세 개)를 눌러요.']);
-      step(2,[B('페이지 추가'),'를 누르고, 목록에서 ',B('홈 화면'),'을 골라요.']);
-      step(3,[B('추가'),'를 누르면 홈 화면에 국단이 특전 아이디어 수다방 아이콘이 생겨요.']);
+      step(1,['삼성 인터넷 화면 오른쪽 아래의 ',B('메뉴'),'(줄 세 개)를 눌러요.']);
+      step(2,[B('현재 페이지 추가'),'를 누르고, 옵션에서 ',B('홈 화면'),'을 골라요.']);
+      step(3,[B('추가'),'를 두 번 눌러요. 홈 화면 맨 마지막에 국단이 특전 아이디어 수다방 아이콘이 생겨요.']);
       step(4,['아이콘을 눌러 열면 주소창 없이 앱처럼 열려요. 알림은 ',B('설정 → 휴대폰 알림'),'에서 켤 수 있어요.']);
-      b.append(el('p','mu','삼성 인터넷 메뉴에 ‘페이지 추가’가 안 보이면, 크롬으로 같은 주소를 열어서 ⋮ 메뉴 → 홈 화면에 추가를 눌러도 돼요.'));
+      b.append(el('p','mu','‘현재 페이지 추가’가 안 보이면 설정의 ‘쉬운 사용 모드’가 켜져 있는지 확인하세요. 그래도 안 되면 크롬으로 같은 주소를 열어서 ⋮ 메뉴 → 홈 화면에 추가를 눌러도 돼요.'));
     }else if(/Android/.test(navigator.userAgent)){
       step(1,['크롬 오른쪽 위 ',B('⋮ 메뉴'),'를 눌러요.']);
       step(2,[B('앱 설치'),' 또는 ',B('홈 화면에 추가'),'를 눌러요.']);
@@ -2879,7 +2883,7 @@ function drawLogin(){
   const c=el('div','gcard');
   const lr=el('div','langrow');lr.append(el('span','langlbl','🌐 언어 / Language'),langSelect());c.append(lr);
   const hero=document.createElement('img');hero.className='hero';hero.src='cast_hero.jpg';hero.alt='국단이 특전 아이디어 수다방';c.append(hero);
-  c.append(el('div','t','국단이 특전 아이디어 수다방'),el('div','s','100일의 거짓말 블루레이 · 특전 아이디어를 모아요'));
+  const et=el('div','t','국단이 특전 아이디어 수다방');et.style.cssText='white-space:nowrap;font-size:19px;text-align:center';c.append(et,el('div','s','100일의 거짓말 블루레이 · 특전 아이디어를 모아요'));
   const f=el('div','fi');
   const pw=document.createElement('input');pw.id='ePw';pw.placeholder='입장 비밀번호';pw.inputMode='numeric';pw.type='password';pw.autocomplete='off';
   f.append(pw);
