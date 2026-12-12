@@ -1092,6 +1092,7 @@ function missingI18n(){
 function setLang(l){
   S.lang=l;LS.set('mj-lang',l);
   document.querySelectorAll('.langsel').forEach(s=>{s.value=l});
+  if($('gate')&&$('gate').querySelector('.gcard')){const keep=(document.getElementById('ePw')||{}).value||'';drawLogin();const p=document.getElementById('ePw');if(p)p.value=keep;return}
   const miss=l==='ko'?[]:[...missingI18n()];
   if(!miss.length){runI18n();return}
   // 번역이 다 준비될 때까지 기존 화면을 그대로 두었다가 한 번에 바꿔요 (깜빡임 방지)
@@ -1301,7 +1302,245 @@ const I18N_BUILTIN_TSV=`홈	Home	ホーム	首页
 관리 모드	Admin mode	管理モード	管理模式
 불러오는 중이에요…	Loading…	読み込み中…	加载中…
 번역 중이에요…	Translating…	翻訳中…	翻译中…
-번역	Translate	翻訳	翻译`;
+번역	Translate	翻訳	翻译
+투표하지 못했어요.	Couldn't vote.	投票できませんでした。	投票失败了。
+4. 글쓰기	4. Write a post	4. 投稿を書く	4. 写帖子
+수정하지 못했어요.	Couldn't edit.	編集できませんでした。	修改失败了。
+내 글 비밀번호 적기 / 만들기	Enter / create my post password	投稿用パスワードを入力・作成	输入 / 创建我的帖子密码
+(선택)	(optional)	(任意)	(可选)
+를 누르면 앱 목록과 홈 화면에 국단이 특전 아이디어 수다방이 생겨요.	Tap it and the app will appear in your app list and on your home screen.	押すとアプリ一覧とホーム画面にアプリが追加されます。	点击后，应用会出现在应用列表和主屏幕上。
+좋아요	Like	いいね	赞
+투표가 끝났어요.	The poll has ended.	投票は終了しました。	投票已结束。
+책갈피: 북마크. 이 기기에서 나중에 다시 볼 글을 모아 둬요.	Bookmark: save posts to read later on this device.	ブックマーク：後で読む投稿をこの端末に保存します。	书签：把以后要再看的帖子保存在这台设备上。
+화면 글자를 영어·일본어·중국어로 바꿔 볼 수 있어요.	You can switch the screen text to English, Japanese or Chinese.	画面の文字を英語・日本語・中国語に切り替えられます。	可以把屏幕文字切换为英语、日语或中文。
+파일이 너무 커요.	The file is too large.	ファイルが大きすぎます。	文件太大了。
+글	Post	投稿	帖子
+글쓰기 창에서 바로 게시하기	Post directly from the composer	投稿作成画面からすぐに投稿	在写帖窗口中直接发布
+입장 비밀번호를 적어 주세요.	Please enter the entry password.	入場パスワードを入力してください。	请输入入场密码。
+회원님의 게시물을 마음에 들어 했어요	liked your post	あなたの投稿にいいねしました	赞了你的帖子
+올리는 중이라 지울 수 없어요.	Can't delete while uploading.	投稿中のため削除できません。	正在上传，无法删除。
+복사하지 못했어요.	Couldn't copy.	コピーできませんでした。	复制失败了。
+이 기기에만 저장돼요	Saved on this device only	この端末にのみ保存されます	仅保存在这台设备上
+공유 버튼	Share button	共有ボタン	分享按钮
+공유: 링크를 복사하거나 다른 앱으로 보내요.	Share: copy the link or send it to another app.	共有：リンクをコピーするか、別のアプリに送ります。	分享：复制链接或发送到其他应用。
+사진은 4장, 움짤·영상은 1개까지 올릴 수 있어요.	Up to 4 photos, or 1 GIF or video.	写真は4枚まで、GIF・動画は1つまで添付できます。	最多可上传4张图片，或1个GIF或视频。
+사진은 4장까지 올릴 수 있어요.	Up to 4 photos can be uploaded.	写真は4枚まで添付できます。	最多可上传4张图片。
+사진을 읽지 못했어요.	Couldn't read the photo.	写真を読み込めませんでした。	无法读取图片。
+사진이 너무 커요. 조금 작은 사진으로 골라 주세요.	The photo is too large. Please choose a smaller one.	写真が大きすぎます。小さめの写真を選んでください。	图片太大了，请选择小一点的图片。
+회원님을 팔로우했어요	followed you	あなたをフォローしました	关注了你
+아직 해시태그가 없어요. 글에 #블루레이 처럼 태그를 붙이면 여기에 모여요.	No hashtags yet. Add a tag like #Blu-ray to a post and it will show up here.	まだハッシュタグがありません。投稿に #ブルーレイ のようなタグを付けるとここに集まります。	还没有话题标签。在帖子里加上 #蓝光 这样的标签，就会汇集在这里。
+운영진 비밀번호를 적어 주세요.	Please enter the admin password.	運営スタッフ用パスワードを入力してください。	请输入运营人员密码。
+들어갈 때마다 오늘의 닉네임이 국단이○○○○(1~10000) 중 하나로 무작위로 정해져요.	Each time you enter, today's nickname is randomly set to one of Gugukdan○○○○ (1–10000).	入場するたびに、今日のニックネームが救国団○○○○（1〜10000）からランダムに決まります。	每次进入时，今天的昵称会从救国团○○○○（1～10000）中随机生成。
+번 선택지	option no.	番目の選択肢	号选项
+홈 맨 위 칸이나 게시하기 버튼(휴대폰은 오른쪽 아래 둥근 버튼)으로 글을 써요. 최대 280자예요.	Write a post in the box at the top of Home or with the Post button (the round button at the bottom right on phones). Up to 280 characters.	ホーム上部の入力欄か投稿ボタン（スマホは右下の丸いボタン）から投稿を書きます。最大280文字です。	在首页顶部的输入框或发布按钮（手机为右下角圆形按钮）中写帖子，最多280个字。
+북마크에 추가했어요.	Added to bookmarks.	ブックマークに追加しました。	已添加到书签。
+지금 앱으로 쓰고 있어요. 👍	You're using the app now. 👍	今はアプリとして使っています。👍	你正在以应用方式使用。👍
+올리는 중…	Uploading…	投稿中…	上传中…
+정리하고 있어요… (글이 많으면 몇십 초 걸릴 수 있어요)	Organizing… (this can take a few dozen seconds if there are many posts)	整理しています…（投稿が多いと数十秒かかることがあります）	正在整理…（帖子较多时可能需要几十秒）
+댓글이 없어요.	No comments.	コメントはありません。	没有评论。
+개를 불러왔어요.	Loaded items.	件を読み込みました。	已加载项。
+개를 시트에 담았어요.	Saved items to the sheet.	件をシートに保存しました。	已保存到表格。
+검색	Search	検索	搜索
+검색창으로 가기	Go to search	検索欄へ移動	转到搜索框
+게시물을 삭제했어요.	Post deleted.	投稿を削除しました。	帖子已删除。
+게시물을 찾을 수 없어요	Couldn't find the post	投稿が見つかりません	找不到该帖子
+구글 시트에서 "파일 → 다운로드 → Microsoft Excel(.xlsx)"을 누르면 엑셀 파일로 받을 수 있어요.	In Google Sheets, choose File → Download → Microsoft Excel (.xlsx) to get an Excel file.	Googleスプレッドシートで「ファイル → ダウンロード → Microsoft Excel(.xlsx)」を選ぶとExcelファイルで受け取れます。	在 Google 表格中点击“文件 → 下载 → Microsoft Excel(.xlsx)”即可得到 Excel 文件。
+국단이	Gugukdan	救国団	救国团
+국단이 특전 아이디어 수다방 · 100일의 거짓말 블루레이 특전 아이디어	Special Features Idea Chat · 100 Days of Deception Blu-ray special feature ideas	特典アイデア掲示板 · 『100日の嘘』ブルーレイ特典アイデア	特典创意交流区 · 《100日的谎言》蓝光特典创意
+국단이 특전 아이디어 수다방 앱을 설치했어요! 홈 화면에서 열어 보세요.	The Special Features Idea Chat app is installed! Open it from your home screen.	特典アイデア掲示板のアプリをインストールしました！ホーム画面から開いてください。	已安装特典创意交流区应用！请从主屏幕打开。
+그래서 같은 사람이 쓴 글이라도 닉네임이 매번 달라요. 프로필·팔로우는 없어요.	So even posts by the same person show a different nickname each time. There are no profiles or follows.	そのため同じ人の投稿でもニックネームは毎回変わります。プロフィールやフォローはありません。	因此即使是同一个人写的帖子，昵称每次也都不同。没有个人资料和关注功能。
+글·답글·재게시를 할 때마다 새 닉네임이 무작위로 붙어요.	A new random nickname is attached every time you post, reply or repost.	投稿・返信・リポストのたびに新しいニックネームがランダムに付きます。	每次发帖、回复或转发时，都会随机附上新的昵称。
+글은 지워지지 않아요. 나중에 같은 비밀번호를 다시 적으면 돼요.	Posts are not erased. You can enter the same password later.	投稿は消えません。後で同じパスワードを入力すれば大丈夫です。	帖子不会被删除。之后输入相同的密码即可。
+글을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.	Couldn't load the post. Please try again in a moment.	投稿を読み込めませんでした。しばらくしてからもう一度お試しください。	无法加载帖子，请稍后再试。
+글이나 답글을 올리려면 먼저 내 글 비밀번호를 만들어 주세요. 이 비밀번호로 내가 쓴 글을 모아 보고 고치거나 지울 수 있어요.	To post or reply, first create your post password. With it you can see, edit or delete your own posts.	投稿や返信をするには、まず投稿用パスワードを作成してください。このパスワードで自分の投稿をまとめて見たり、編集・削除したりできます。	要发帖或回复，请先创建你的帖子密码。用它可以查看、修改或删除你自己的帖子。
+내 글 비밀번호	My post password	投稿用パスワード	我的帖子密码
+내 글 비밀번호가 필요해요	A post password is required	投稿用パスワードが必要です	需要帖子密码
+내 글 비밀번호가 필요해요.	A post password is required.	投稿用パスワードが必要です。	需要帖子密码。
+내 글 비밀번호로 쓴 글	Posts written with my post password	投稿用パスワードで書いた投稿	用我的帖子密码写的帖子
+내 글 비밀번호로 쓴 글만 지울 수 있어요.	You can only delete posts written with your post password.	投稿用パスワードで書いた投稿だけ削除できます。	只能删除用帖子密码写的帖子。
+내 글 비밀번호로 쓴 글에 생긴 일	Activity on posts written with my post password	投稿用パスワードで書いた投稿の反応	我的帖子密码所写帖子的动态
+내 글 비밀번호를 다시 확인해 주세요.	Please check your post password again.	投稿用パスワードを再度ご確認ください。	请再次确认你的帖子密码。
+내 글 비밀번호를 만들면 내가 쓴 글을 모아 보고, 고치고, 지울 수 있어요. 잊어버리면 새로 만들 수 있어요.	Once you create a post password you can see, edit and delete your posts. If you forget it, you can create a new one.	投稿用パスワードを作成すると、自分の投稿をまとめて見たり、編集・削除したりできます。忘れた場合は新しく作り直せます。	创建帖子密码后，就可以查看、修改和删除你的帖子。忘记了可以重新创建。
+내 글 비밀번호를 만들었어요. 잊지 않게 메모해 두세요!	Your post password is created. Write it down so you don't forget it!	投稿用パスワードを作成しました。忘れないようにメモしておいてください！	帖子密码已创建。请记下来，以免忘记！
+내 글 비밀번호를 이 기기에서 지울까요?	Remove my post password from this device?	この端末から投稿用パスワードを削除しますか？	要从这台设备删除我的帖子密码吗？
+내 글 비밀번호를 확인했어요.	Your post password is confirmed.	投稿用パスワードを確認しました。	帖子密码已确认。
+내가 쓴 글을 모아 보고, 고치고, 지울 때 쓰는 나만의 비밀번호예요. 다른 기기에서도 같은 비밀번호를 적으면 돼요.	This is your own password for viewing, editing and deleting the posts you wrote. On other devices, enter the same password.	自分が書いた投稿をまとめて見たり、編集・削除したりするための自分だけのパスワードです。他の端末でも同じパスワードを入力すればOKです。	这是你专属的密码，用于查看、修改和删除你写的帖子。在其他设备上输入相同的密码即可。
+누군가 내 글에 답글·인용·재게시를 하면 여기에 보여요.	When someone replies to, quotes or reposts your post, it appears here.	誰かがあなたの投稿に返信・引用・リポストすると、ここに表示されます。	有人回复、引用或转发你的帖子时，会显示在这里。
+누군가 내 글에 답글을 달거나 인용하면 여기에 보여요.	When someone replies to or quotes your post, it appears here.	誰かがあなたの投稿に返信または引用すると、ここに表示されます。	有人回复或引用你的帖子时，会显示在这里。
+눈이 편한 색을 골라 보세요. 이 기기에만 저장돼요.	Choose a color that's easy on your eyes. Saved on this device only.	目に優しい色を選んでください。この端末にのみ保存されます。	请选择让眼睛舒适的颜色。仅保存在这台设备上。
+님, 환영해요! 오늘의 닉네임이에요.	Welcome! This is your nickname for today.	ようこそ！今日のニックネームです。	欢迎！这是你今天的昵称。
+님이 재게시했어요	reposted	リポストしました	转发了
+다른 검색어로 찾아보거나 철자를 확인해 보세요.	Try another search term or check the spelling.	別の検索語で探すか、綴りを確認してください。	请尝试其他搜索词或检查拼写。
+다른 검색어로 찾아보세요.	Try another search term.	別の検索語で探してください。	请尝试其他搜索词。
+다른 기기에서는 "이미 있어요"를 눌러 같은 비밀번호를 적으면 돼요.	On other devices, tap "Already exists" and enter the same password.	他の端末では「すでにあります」を押して同じパスワードを入力してください。	在其他设备上点击“已存在”，然后输入相同的密码即可。
+다른 비밀번호	Different password	別のパスワード	其他密码
+다른 비밀번호로 바꾸기	Change to a different password	別のパスワードに変更	改用其他密码
+다른 사람과 같은 비밀번호는 만들 수 없어요.	You can't create a password that someone else is using.	他の人と同じパスワードは作れません。	不能创建与他人相同的密码。
+다른 이름으로 찾아보세요.	Try searching with a different name.	別の名前で探してください。	请用其他名字搜索。
+다시 해 주세요.	Please try again.	もう一度お試しください。	请再试一次。
+다음	Next	次へ	下一步
+답글·인용	Replies & quotes	返信・引用	回复与引用
+댓글을 불러오지 못했어요.	Couldn't load comments.	コメントを読み込めませんでした。	无法加载评论。
+댓글을 지울까요?	Delete this comment?	コメントを削除しますか？	要删除这条评论吗？
+댓글을 지웠어요.	Comment deleted.	コメントを削除しました。	已删除评论。
+데이터 절약을 켜면 사진과 영상을 눌렀을 때만 불러와요.	With data saver on, photos and videos load only when you tap them.	データセーバーをオンにすると、写真や動画はタップしたときだけ読み込まれます。	开启流量节省后，图片和视频只会在点击时加载。
+두 칸에 적은 비밀번호가 달라요.	The two passwords you entered don't match.	2つの欄に入力したパスワードが違います。	两次输入的密码不一致。
+아직 해시태그가 없어요.	No hashtags yet.	まだハッシュタグがありません。	还没有话题标签。
+마음에 들어요 취소	Unlike	いいねを取り消す	取消赞
+마음에 들어요와 재게시를 많이 받은 글이 여기 올라와요.	Posts with lots of likes and reposts appear here.	いいねやリポストが多い投稿がここに表示されます。	获得很多赞和转发的帖子会显示在这里。
+막대 아이콘: 투표를 만들어요. 선택지는 2~4개, 기간은 1일·3일·7일이에요.	Bar icon: create a poll. 2–4 options, lasting 1, 3 or 7 days.	棒グラフのアイコン：投票を作成します。選択肢は2〜4個、期間は1日・3日・7日です。	柱状图标：创建投票。选项为2～4个，期限为1天、3天或7天。
+막대: 조회수예요.	Bars: view count.	棒グラフ：閲覧数です。	柱状图：浏览量。
+만들기	Create	作成	创建
+만들기 / 입력하기	Create / enter	作成・入力	创建 / 输入
+말풍선: 답글을 달아요.	Speech bubble: reply.	吹き出し：返信します。	对话气泡：回复。
+먼저 입장해 주세요.	Please enter first.	先に入場してください。	请先进入。
+메뉴	Menu	メニュー	菜单
+번역하지 못했어요.	Couldn't translate.	翻訳できませんでした。	翻译失败了。
+볼 수 없는 글이에요.	This post can't be viewed.	見られない投稿です。	无法查看该帖子。
+북마크 삭제	Remove bookmark	ブックマークを削除	删除书签
+북마크(나)	Bookmarks (me)	ブックマーク（自分）	书签（我）
+북마크에서 삭제했어요.	Removed from bookmarks.	ブックマークから削除しました。	已从书签中删除。
+비공개 게시물은 재게시할 수 없어요.	Private posts can't be reposted.	非公開の投稿はリポストできません。	私密帖子无法转发。
+비공개 게시물이에요. 작성자를 팔로우하면 볼 수 있어요.	This is a private post. Follow the author to see it.	非公開の投稿です。投稿者をフォローすると見られます。	这是私密帖子。关注作者后即可查看。
+비밀번호를 잊어버리면 "새로 만들기"로 새 비밀번호를 만들면 돼요. 단, 예전 비밀번호로 쓴 글은 새 비밀번호로는 모아 볼 수 없어요. 꼭 메모해 두세요!	If you forget your password, create a new one with "Create new". Posts written with the old password can't be gathered with the new one. Be sure to write it down!	パスワードを忘れた場合は「新規作成」で新しいパスワードを作ってください。ただし、以前のパスワードで書いた投稿は新しいパスワードではまとめて見られません。必ずメモしておいてください！	如果忘记密码，可以用“新建”创建新密码。但用旧密码写的帖子无法用新密码汇集查看。请一定记下来！
+새 비밀번호 (4~20자)	New password (4–20 characters)	新しいパスワード（4〜20文字）	新密码（4～20个字符）
+새로 만들기	Create new	新規作成	新建
+새로 불러오고 있어요…	Reloading…	再読み込み中…	正在重新加载…
+새로고침	Refresh	更新	刷新
+선택지 추가	Add option	選択肢を追加	添加选项
+설정 → 휴대폰 알림	Settings → Phone notifications	設定 → スマホの通知	设置 → 手机通知
+설정 파일에 웹 앱 주소를 먼저 넣어 주세요.	Please first add the web app address to the settings file.	設定ファイルにウェブアプリのアドレスを先に入れてください。	请先在设置文件中填入网页应用地址。
+설정이 아직 안 되었어요. 앱스크립트 웹 앱 주소를 index.html 맨 위 API_URL 자리에 넣어 주세요.	Setup isn't finished yet. Please put the Apps Script web app address in the API_URL spot at the top of index.html.	設定がまだ完了していません。Apps Scriptのウェブアプリアドレスを index.html 上部の API_URL の場所に入れてください。	尚未完成设置。请将 Apps Script 网页应用地址填入 index.html 顶部的 API_URL 位置。
+설치	Install	インストール	安装
+설치 아이콘	Install icon	インストールアイコン	安装图标
+수정했어요.	Edited.	編集しました。	已修改。
+시간	Time	時間	时间
+아래 "지금 정리하기"를 누르면 바로 새로 정리돼요. (자동 정리를 켜 두면 10분마다 알아서 정리돼요.)	Tap "Organize now" below to reorganize right away. (If auto-organize is on, it runs every 10 minutes.)	下の「今すぐ整理」を押すとすぐに整理されます。（自動整理をオンにしておくと10分ごとに自動で整理されます。）	点击下方的“立即整理”即可马上整理。（开启自动整理后，每10分钟会自动整理一次。）
+아이디어 검색	Search ideas	アイデアを検索	搜索创意
+아이디어 하나당 글 하나로 올려 주시면 정리하기 좋아요.	Please post one idea per post so it's easy to organize.	アイデア1つにつき投稿1つで上げていただくと整理しやすくなります。	请一个创意发一条帖子，方便整理。
+아이콘으로 열고	Open with the icon	アイコンから開き	通过图标打开
+아직 게시물이 없어요.	No posts yet.	まだ投稿がありません。	还没有帖子。
+앱 설치	Install app	アプリをインストール	安装应用
+앱으로 열어도 글과 쪽지는 지금 사이트와 똑같이 이어져요. 사이트가 업데이트되면 앱도 다음에 열 때 자동으로 새 버전이 돼요.	Posts and messages stay the same as on the site when you open the app. When the site updates, the app becomes the new version automatically the next time you open it.	アプリで開いても投稿やメッセージはサイトと同じように続きます。サイトが更新されると、次に開いたときにアプリも自動で新しいバージョンになります。	通过应用打开，帖子和私信与网站完全同步。网站更新后，下次打开应用时会自动更新为新版本。
+어떤 곳인가요?	What is this place?	ここはどんな場所ですか？	这是什么地方？
+어떤 특전 아이디어가 떠올랐나요?	What special feature idea did you come up with?	どんな特典アイデアが浮かびましたか？	你想到了什么特典创意？
+언어 선택	Language	言語を選択	选择语言
+없는 비밀번호예요. 잊어버렸다면 "새로 만들기"로 새로 만들어 주세요.	This password doesn't exist. If you forgot it, create a new one with "Create new".	そのパスワードは存在しません。忘れた場合は「新規作成」で作り直してください。	没有这个密码。如果忘记了，请用“新建”重新创建。
+엑셀 정리	Excel export	Excelに整理	Excel 整理
+연결을 확인하고 다시 해 주세요.	Check your connection and try again.	接続を確認して、もう一度お試しください。	请检查网络连接后再试。
+연결을 확인해 주세요.	Please check your connection.	接続を確認してください。	请检查网络连接。
+영상은 25MB 이하로 골라 주세요.	Please choose a video of 25MB or less.	動画は25MB以下のものを選んでください。	请选择25MB以下的视频。
+영상을 올리는 중이에요…	Uploading video…	動画をアップロード中です…	正在上传视频…
+오늘의 익명 닉네임	Today's anonymous nickname	今日の匿名ニックネーム	今天的匿名昵称
+오늘의 익명 닉네임 · 글마다 바뀌어요	Today's anonymous nickname · changes with each post	今日の匿名ニックネーム・投稿ごとに変わります	今天的匿名昵称 · 每条帖子都会变化
+올라온 글이 없어요.	No posts yet.	投稿がありません。	还没有帖子。
+올리는 중이에요. 잠시만요.	Uploading. Please wait a moment.	投稿中です。少々お待ちください。	正在上传，请稍等。
+올리지 못했어요.	Couldn't post.	投稿できませんでした。	发布失败了。
+올릴 수 없는 파일이에요.	This file can't be uploaded.	このファイルはアップロードできません。	无法上传此文件。
+운영진 비밀번호가 맞지 않아요.	The admin password is incorrect.	運営スタッフ用パスワードが正しくありません。	运营人员密码不正确。
+운영진은 지켜보는 역할이라 이 버튼을 쓸 수 없어요.	Admins only observe, so they can't use this button.	運営スタッフは見守る役割のため、このボタンは使えません。	运营人员仅负责观察，无法使用此按钮。
+움짤(GIF), mp4, webm 파일만 올릴 수 있어요.	Only GIF, mp4 and webm files can be uploaded.	GIF・mp4・webm ファイルのみアップロードできます。	只能上传 GIF、mp4 或 webm 文件。
+움짤은 9MB 이하로 골라 주세요.	Please choose a GIF of 9MB or less.	GIFは9MB以下のものを選んでください。	请选择9MB以下的GIF。
+움짤은 한 개만 따로 올릴 수 있어요.	Only one GIF can be uploaded separately.	GIFは1つだけ別に添付できます。	GIF 只能单独上传一个。
+원래 게시물을 찾을 수 없어요.	Couldn't find the original post.	元の投稿が見つかりません。	找不到原帖。
+이 기기에 내 글 비밀번호가 저장되어 있어요. 내가 쓴 글은 "내 글" 메뉴에서 모아 볼 수 있어요.	Your post password is saved on this device. You can see your posts in the "My posts" menu.	この端末に投稿用パスワードが保存されています。自分の投稿は「自分の投稿」メニューからまとめて見られます。	此设备上已保存你的帖子密码。你可以在“我的帖子”菜单中查看自己的帖子。
+이 기기에 저장된 글 목록을 지우고 처음부터 다시 불러와요. 화면이 이상할 때 써 보세요.	Clears the post list saved on this device and reloads from the beginning. Try this when the screen looks wrong.	この端末に保存された投稿一覧を消して、最初から読み直します。画面がおかしいときに使ってください。	清除此设备上保存的帖子列表，并从头重新加载。屏幕显示异常时可以试试。
+이 기기에서 잊기	Forget on this device	この端末から忘れる	在此设备上忘记
+이 비밀번호로 북마크한 글이 여기에 모여요.	Posts you bookmarked with this password gather here.	このパスワードでブックマークした投稿がここに集まります。	用这个密码添加书签的帖子会汇集在这里。
+이 비밀번호로 쓴 글이 여기에 모여요.	Posts written with this password gather here.	このパスワードで書いた投稿がここに集まります。	用这个密码写的帖子会汇集在这里。
+이 비밀번호로 쓴 답글이 여기에 모여요.	Replies written with this password gather here.	このパスワードで書いた返信がここに集まります。	用这个密码写的回复会汇集在这里。
+이 비밀번호로 재게시한 글이 여기에 모여요.	Posts reposted with this password gather here.	このパスワードでリポストした投稿がここに集まります。	用这个密码转发的帖子会汇集在这里。
+이 비밀번호로 하트를 누른 글이 여기에 모여요.	Posts you liked with this password gather here.	このパスワードでいいねした投稿がここに集まります。	用这个密码点赞的帖子会汇集在这里。
+이미 누가 쓰고 있는 비밀번호예요. 다른 걸로 만들어 주세요.	Someone is already using this password. Please create a different one.	すでに誰かが使っているパスワードです。別のものを作ってください。	这个密码已被他人使用，请换一个。
+이미 있어요	Already exists	すでにあります	已存在
+이미 투표했어요.	You've already voted.	すでに投票しています。	你已经投过票了。
+이전	Previous	前へ	上一步
+이전 댓글 	Earlier comments	以前のコメント	更早的评论
+이전 버전	Previous version	以前のバージョン	以前的版本
+이전 버전 기록이 없어요. (기록 기능이 생기기 전에 고친 글일 수 있어요)	No previous version history. (This post may have been edited before history was available.)	以前のバージョン履歴がありません。（履歴機能ができる前に編集された投稿かもしれません）	没有以前版本的记录。（可能是在记录功能推出前修改的帖子）
+인기: 반응이 많은 글이 위로 올라와요.	Popular: posts with lots of reactions rise to the top.	人気：反応の多い投稿が上に表示されます。	热门：反应多的帖子会排在前面。
+인용한 게시물	Quoted posts	引用した投稿	引用的帖子
+인용해서 쓴 글이 여기에 모여요.	Posts you quoted gather here.	引用して書いた投稿がここに集まります。	引用写的帖子会汇集在这里。
+입장 비밀번호	Entry password	入場パスワード	入场密码
+입장 비밀번호가 맞지 않아요.	The entry password is incorrect.	入場パスワードが正しくありません。	入场密码不正确。
+잊어버렸다면 "새로 만들기"로 새 비밀번호를 만들면 돼요. 단, 예전 비밀번호로 쓴 글은 새 비밀번호로는 모아 볼 수 없어요.	If you forgot it, create a new password with "Create new". Posts written with the old password can't be gathered with the new one.	忘れた場合は「新規作成」で新しいパスワードを作ってください。ただし、以前のパスワードで書いた投稿は新しいパスワードではまとめて見られません。	如果忘记了，请用“新建”创建新密码。但用旧密码写的帖子无法用新密码汇集查看。
+재게시 취소	Undo repost	リポストを取り消す	取消转发
+재게시했어요.	Reposted.	リポストしました。	已转发。
+정리하지 못했어요. 잠시 뒤 다시 해 주세요.	Couldn't organize. Please try again in a moment.	整理できませんでした。しばらくしてからもう一度お試しください。	整理失败了，请稍后再试。
+정리했어요! 아이디어 	Organized! Ideas 	整理しました！アイデア 	已整理！创意 
+정리했어요.	Organized.	整理しました。	已整理。
+지금 버전 · 	Current version · 	現在のバージョン · 	当前版本 · 
+지금 앱(카카오톡·크롬 등) 안에서 열렸어요. 반드시 사파리(Safari)로 주소를 열어서 해 주세요.	It opened inside an app (such as KakaoTalk or Chrome). Please open the address in Safari.	今はアプリ（KakaoTalk・Chromeなど）の中で開かれています。必ずSafariでアドレスを開いてください。	现在是在应用（如 KakaoTalk、Chrome 等）内打开的。请务必用 Safari 打开网址。
+지금 정리하기	Organize now	今すぐ整理	立即整理
+지우지 못했어요.	Couldn't delete.	削除できませんでした。	删除失败了。
+지운 댓글은 되돌릴 수 없어요.	Deleted comments can't be restored.	削除したコメントは元に戻せません。	删除的评论无法恢复。
+창 닫기	Close window	ウィンドウを閉じる	关闭窗口
+처리하지 못했어요. 다시 해 주세요.	Couldn't process. Please try again.	処理できませんでした。もう一度お試しください。	处理失败了，请再试一次。
+처음 글이나 답글을 올릴 때 나만의 "내 글 비밀번호"를 만들어요. 한글·영어·숫자 4~20자예요.	When you first post or reply, create your own "My post password". Use 4–20 characters of Korean, English letters or numbers.	初めて投稿や返信をするときに、自分だけの「投稿用パスワード」を作成します。ハングル・英字・数字で4〜20文字です。	首次发帖或回复时，请创建你专属的“我的帖子密码”。可使用4～20个韩文、英文字母或数字。
+처음 버전	First version	最初のバージョン	最初版本
+첨부 영상	Attached video	添付動画	附加视频
+첫 화면에서 입장 비밀번호를 적고 들어가기를 누르세요. 가입이나 로그인은 없어요.	On the first screen, enter the entry password and tap Enter. No sign-up or login is needed.	最初の画面で入場パスワードを入力し、「入場」を押してください。会員登録やログインは不要です。	在首页输入入场密码后点击“进入”。无需注册或登录。
+최신 내용으로 바꿨어요.	Updated to the latest version.	最新の内容に更新しました。	已更新为最新内容。
+최신: 모든 글과 재게시가 시간순으로 보여요.	Latest: all posts and reposts are shown in time order.	最新：すべての投稿とリポストが時系列で表示されます。	最新：按时间顺序显示所有帖子和转发。
+추가	Add	追加	添加
+키보드 단축키 (컴퓨터)	Keyboard shortcuts (computer)	キーボードショートカット（パソコン）	键盘快捷键（电脑）
+탐색에서 지금 뜨는 #태그와 인기 게시물을 보고, 키워드로 찾을 수 있어요.	In Explore, see trending #tags and popular posts, and search by keyword.	探索では今話題の#タグと人気の投稿を見たり、キーワードで探したりできます。	在探索中可以查看当前热门的 #话题标签和热门帖子，也能按关键词搜索。
+투표 선택지는 2~4개예요.	Polls have 2–4 options.	投票の選択肢は2〜4個です。	投票选项为2～4个。
+파일을 읽지 못했어요.	Couldn't read the file.	ファイルを読み込めませんでした。	无法读取文件。
+필름 아이콘: 움짤(GIF, 9MB 이하)이나 영상(mp4·webm, 25MB 이하)을 하나 올려요.	Film icon: upload one GIF (9MB or less) or video (mp4/webm, 25MB or less).	フィルムアイコン：GIF（9MB以下）または動画（mp4・webm、25MB以下）を1つ添付します。	胶片图标：上传一个 GIF（9MB 以下）或视频（mp4·webm，25MB 以下）。
+하트: 마음에 들어요. 다시 누르면 취소돼요.	Heart: like. Tap again to undo.	ハート：いいね。もう一度押すと取り消せます。	爱心：点赞。再次点击即可取消。
+한 번 더 적어 주세요	Please enter it again	もう一度入力してください	请再输入一次
+한국어	Korean	韓国語	韩语
+한글·영어·숫자로 4~20자를 적어 주세요. (띄어쓰기·특수문자는 안 돼요)	Please enter 4–20 Korean, English letters or numbers. (No spaces or special characters.)	ハングル・英字・数字で4〜20文字を入力してください。（スペースや記号は使えません）	请输入4～20个韩文、英文字母或数字。（不能含空格或特殊符号）
+현재 페이지 추가	Add current page	現在のページを追加	添加当前页面
+홈	Home	ホーム	首页
+홈 화면	Home screen	ホーム画面	主屏幕
+홈 화면 아이콘이 예전 아이콘으로 보이면, 지운 뒤 위 순서대로 다시 추가해 주세요.	If the home screen icon still shows the old icon, delete it and add it again in the order above.	ホーム画面のアイコンが古いままなら、削除してから上の手順で追加し直してください。	如果主屏幕上的图标仍是旧图标，请删除后按上面的顺序重新添加。
+홈 화면에 생긴 아이콘을 눌러 열면 주소창 없이 앱처럼 열려요.	Tap the icon added to the home screen to open it like an app without the address bar.	ホーム画面に追加されたアイコンを押すと、アドレスバーなしでアプリのように開きます。	点击主屏幕上的图标，即可像应用一样打开，不显示地址栏。
+홈 화면에 추가	Add to Home Screen	ホーム画面に追加	添加到主屏幕
+홈으로	Home	ホームへ	回到首页
+화면 글자를 영어·일본어·중국어로 바꿀 수 있어요.	You can change the screen text to English, Japanese or Chinese.	画面の文字を英語・日本語・中国語に変えられます。	可以把屏幕文字切换为英语、日语或中文。
+화면 색과 글자 크기를 바꿀 수 있어요.	You can change the screen colors and text size.	画面の色と文字の大きさを変えられます。	可以更改屏幕颜色和文字大小。
+화살표: 재게시하거나, 의견을 붙여 인용해요.	Arrows: repost, or quote with your own comment.	矢印：リポストするか、コメントを付けて引用します。	箭头：转发，或附上自己的看法进行引用。
+확인하고 있어요…	Checking…	確認しています…	正在确认…
+회원님의 게시물에 댓글을 남겼어요	commented on your post	あなたの投稿にコメントしました	评论了你的帖子
+회원님의 게시물을 재게시했어요	reposted your post	あなたの投稿をリポストしました	转发了你的帖子
+휴대폰 홈 화면에 아이콘을 추가하면 주소창 없이 앱처럼 열려요.	Adding an icon to your phone's home screen lets it open like an app without the address bar.	スマホのホーム画面にアイコンを追加すると、アドレスバーなしでアプリのように開けます。	把图标添加到手机主屏幕后，即可像应用一样打开，不显示地址栏。
+아직 답글이 없어요	No replies yet	まだ返信がありません	还没有回复
+아직 북마크한 글이 없어요	No bookmarked posts yet	まだブックマークした投稿がありません	还没有收藏的帖子
+아직 쓴 글이 없어요	No posts written yet	まだ書いた投稿がありません	还没有写过帖子
+아직 쓴 답글이 없어요	No replies written yet	まだ書いた返信がありません	还没有写过回复
+아직 올라온 글이 없어요. 첫 아이디어를 남겨 주세요.	No posts yet. Be the first to share an idea.	まだ投稿がありません。最初のアイデアを残してください。	还没有帖子。快来分享第一个创意吧。
+아직 인기 글이 없어요	No popular posts yet	まだ人気の投稿がありません	还没有热门帖子
+아직 인용한 게시물이 없어요.	No quoted posts yet.	まだ引用した投稿がありません。	还没有引用的帖子。
+아직 인용한 글이 없어요	No quoted posts yet	まだ引用した投稿がありません	还没有引用的帖子
+아직 재게시한 글이 없어요	No reposted posts yet	まだリポストした投稿がありません	还没有转发的帖子
+아직 하트를 누른 글이 없어요	No liked posts yet	まだいいねした投稿がありません	还没有点赞的帖子
+가입·로그인 없이 들어가요. 들어갈 때마다 닉네임이 국단이○○○○로 무작위로 정해지고, 글을 올릴 때마다 또 바뀌어요.	No sign-up or login needed. Each time you enter, your nickname is randomly set as Gugukdan○○○○, and it changes again with every post.	会員登録・ログインは不要です。入場するたびにニックネームが救国団○○○○からランダムに決まり、投稿するたびにまた変わります。	无需注册或登录。每次进入时，昵称会随机设为救国团○○○○，每次发帖都会再次变化。
+100일의 거짓말 블루레이 · 특전 아이디어를 모아요	Gathering ideas for the 100 Days of Deception Blu-ray special features	『100日の嘘』ブルーレイ特典のアイデアを集めます	汇集《100日的谎言》蓝光特典创意
+게시물 아래 북마크 아이콘을 누르면 여기에 모여요. 북마크는 나만 볼 수 있어요.	Tap the bookmark icon below a post and it gathers here. Only you can see your bookmarks.	投稿の下のブックマークアイコンを押すとここに集まります。ブックマークは自分だけが見られます。	点击帖子下方的书签图标，帖子就会汇集在这里。书签只有你自己能看到。
+삭제하면 되돌릴 수 없고, 타임라인과 검색 결과에서도 사라져요.	Deleting can't be undone, and it disappears from the timeline and search results.	削除すると元に戻せず、タイムラインと検索結果からも消えます。	删除后无法恢复，并且会从时间线和搜索结果中消失。
+삭제되었거나 볼 수 없는 게시물이에요.	This post has been deleted or can't be viewed.	削除されたか、見られない投稿です。	该帖子已被删除或无法查看。
+삭제하지 못했어요.	Couldn't delete.	削除できませんでした。	删除失败了。
+링크를 복사했어요.	Link copied.	リンクをコピーしました。	已复制链接。
+사진·영상·투표는 그대로 두고 글만 바꿀 수 있어요.	You can change only the text and leave the photos, videos and poll as they are.	写真・動画・投票はそのままにして、文章だけ変更できます。	可以只修改文字，图片、视频和投票保持不变。
+100일의 거짓말 블루레이에 들어갈 특전 아이디어를 익명으로 함께 모으는 수다방이에요. 트위터처럼 글을 쓰고, 답글을 달고, 재게시·인용·투표를 할 수 있어요. 모인 글과 답글은 정리해서 유통사에 전달해요.	A chat room where fans anonymously gather special feature ideas for the 100 Days of Deception Blu-ray. Write posts, reply, repost, quote and vote like on Twitter. The collected posts and replies are organized and passed on to the distributor.	『100日の嘘』ブルーレイに入る特典のアイデアを匿名で一緒に集める掲示板です。Twitterのように投稿したり、返信したり、リポスト・引用・投票したりできます。集まった投稿と返信は整理して配給会社に届けます。	这是一个匿名汇集《100日的谎言》蓝光特典创意的交流区。可以像推特一样发帖、回复、转发、引用和投票。收集到的帖子和回复会整理后转交发行方。
+1~280자로 적어 주세요.	Please write 1–280 characters.	1〜280文字で入力してください。	请输入1～280个字符。
+(내용 없음)	(No content)	（内容なし）	（无内容）
+⋮ 메뉴	⋮ menu	⋮ メニュー	⋮ 菜单
+… 메뉴: 내 글이면 수정·삭제를 할 수 있어요.	… menu: on your own posts you can edit or delete.	… メニュー：自分の投稿なら編集・削除できます。	… 菜单：自己的帖子可以修改或删除。
+1. 들어가기	1. Enter	1. 入場	1. 进入
+2. 익명 닉네임	2. Anonymous nickname	2. 匿名ニックネーム	2. 匿名昵称
+3. 내 글 비밀번호	3. My post password	3. 投稿用パスワード	3. 我的帖子密码
+6. 홈 · 탐색	6. Home · Explore	6. ホーム・探索	6. 首页・探索
+7. 설정	7. Settings	7. 設定	7. 设置
+Ctrl + Enter : 바로 게시하기	Ctrl + Enter: post right away	Ctrl + Enter：すぐに投稿	Ctrl + Enter：立即发布
+Esc : 창 닫기	Esc: close window	Esc：ウィンドウを閉じる	Esc：关闭窗口
+N : 새 게시물 쓰기	N: write a new post	N：新規投稿を書く	N：写新帖子
+/ : 검색창으로 가기	/: go to search	/：検索欄へ移動	/：转到搜索框
+5. 게시물 아래 버튼	5. Buttons below posts	5. 投稿の下のボタン	5. 帖子下方的按钮
+에서 알림을 켜요.	Turn on notifications in	で通知をオンにします。	中开启通知。
+에서 켤 수 있어요.	You can turn it on in	でオンにできます。	中开启。`;
 (function(){
   const rows=I18N_BUILTIN_TSV.split('\n').map(l=>l.split('\t')).filter(r=>r.length===4);
   ['en','ja','zh'].forEach((lang,i)=>{
@@ -2483,7 +2722,7 @@ function keyModal(reason,onDone){
       const k=inp.value.trim();
       if(!KEY_RE.test(k)){setMsg('한글·영어·숫자로 4~20자를 적어 주세요. (띄어쓰기·특수문자는 안 돼요)',msg);return}
       if(mode==='create'&&k!==inp2.value.trim()){setMsg('두 칸에 적은 비밀번호가 달라요.',msg);return}
-      ok.disabled=true;setMsg('확인하고 있어요…',msg,true);
+      ok.disabled=true;setMsg(EN_('checking'),msg,true);
       try{
         const j=await api(mode==='create'?'key_create':'key_check',{mykey:k});
         if(!j.ok){ok.disabled=false;setMsg(j.error==='dup'?'이미 누가 쓰고 있는 비밀번호예요. 다른 걸로 만들어 주세요.':j.error==='nokey'?'없는 비밀번호예요. 잊어버렸다면 "새로 만들기"로 새로 만들어 주세요.':'다시 해 주세요.',msg);return}
@@ -2878,36 +3117,43 @@ async function doRefresh(){
 }
 
 /* ================= 입장 (모두 같은 입장 비밀번호) ================= */
+const ET={
+ ko:{title:'국단이 특전 아이디어 수다방',sub:'100일의 거짓말 블루레이 · 특전 아이디어를 모아요',ph:'입장 비밀번호',btn:'들어가기',note:'가입·로그인 없이 들어가요. 들어갈 때마다 닉네임이 국단이○○○○로 무작위로 정해지고, 글을 올릴 때마다 또 바뀌어요.',admin:'운영진이신가요?',guide:'사이트 사용설명서 보기',opPh:'운영진 비밀번호',opBtn:'운영진으로 들어가기',alt:'국단이 특전 아이디어 수다방',empty:'입장 비밀번호를 적어 주세요.',checking:'확인하고 있어요…',wrong:'입장 비밀번호가 맞지 않아요.'},
+ en:{title:'Special Features Idea Chat',sub:'Gathering ideas for the 100 Days of Deception Blu-ray special features',ph:'Entry password',btn:'Enter',note:'No sign-up or login needed. Each time you enter, your nickname is randomly set as Gugukdan○○○○, and it changes again with every post.',admin:'Are you an admin?',guide:'View the site guide',opPh:'Admin password',opBtn:'Enter as admin',alt:'Special Features Idea Chat',empty:'Please enter the entry password.',checking:'Checking…',wrong:'The entry password is incorrect.'},
+ ja:{title:'特典アイデア掲示板',sub:'『100日の嘘』ブルーレイ特典のアイデアを集めます',ph:'入場パスワード',btn:'入場',note:'会員登録・ログインは不要です。入場するたびにニックネームが救国団○○○○からランダムに決まり、投稿するたびにまた変わります。',admin:'運営スタッフの方はこちら',guide:'サイトの使い方を見る',opPh:'運営スタッフ用パスワード',opBtn:'運営スタッフとして入場',alt:'特典アイデア掲示板',empty:'入場パスワードを入力してください。',checking:'確認しています…',wrong:'入場パスワードが正しくありません。'},
+ zh:{title:'特典创意交流区',sub:'汇集《100日的谎言》蓝光特典创意',ph:'入场密码',btn:'进入',note:'无需注册或登录即可进入。每次进入时，昵称会从救国团○○○○中随机生成，每次发帖都会再次变化。',admin:'是运营人员吗？',guide:'查看网站使用说明',opPh:'运营人员密码',opBtn:'以运营人员身份进入',alt:'特典创意交流区',empty:'请输入入场密码。',checking:'正在确认…',wrong:'入场密码不正确。'}
+};
+function EN_(k){return (ET[S.lang]||ET.ko)[k]}
 function drawLogin(){
   const g=$('gate');g.textContent='';
-  const c=el('div','gcard');
+  const c=el('div','gcard notr');
   const lr=el('div','langrow');lr.append(el('span','langlbl','🌐 언어 / Language'),langSelect());c.append(lr);
-  const hero=document.createElement('img');hero.className='hero';hero.src='cast_hero.jpg';hero.alt='국단이 특전 아이디어 수다방';c.append(hero);
-  const et=el('div','t','국단이 특전 아이디어 수다방');et.style.cssText='white-space:nowrap;font-size:19px;text-align:center';c.append(et,el('div','s','100일의 거짓말 블루레이 · 특전 아이디어를 모아요'));
+  const hero=document.createElement('img');hero.className='hero';hero.src='cast_hero.jpg';hero.alt=EN_('alt');c.append(hero);
+  const et=el('div','t',EN_('title'));et.style.cssText='white-space:nowrap;font-size:19px;text-align:center';c.append(et,el('div','s',EN_('sub')));
   const f=el('div','fi');
-  const pw=document.createElement('input');pw.id='ePw';pw.placeholder='입장 비밀번호';pw.inputMode='numeric';pw.type='password';pw.autocomplete='off';
+  const pw=document.createElement('input');pw.id='ePw';pw.placeholder=EN_('ph');pw.inputMode='numeric';pw.type='password';pw.autocomplete='off';
   f.append(pw);
   const msg=el('p','msg');
-  const go=btn('btn wide','들어가기',()=>doEnter(pw.value.trim(),msg,go));
+  const go=btn('btn wide',EN_('btn'),()=>doEnter(pw.value.trim(),msg,go));
   pw.addEventListener('keydown',e=>{if(e.key==='Enter')go.click()});
   const opBox=el('div','fi');opBox.hidden=true;opBox.style.marginTop='12px';
-  const opPw=document.createElement('input');opPw.type='password';opPw.placeholder='운영진 비밀번호';opPw.autocomplete='off';
-  opBox.append(opPw,btn('btn ghost wide','운영진으로 들어가기',()=>doOpLogin(opPw.value,msg)));
+  const opPw=document.createElement('input');opPw.type='password';opPw.placeholder=EN_('opPh');opPw.autocomplete='off';
+  opBox.append(opPw,btn('btn ghost wide',EN_('opBtn'),()=>doOpLogin(opPw.value,msg)));
   opPw.addEventListener('keydown',e=>{if(e.key==='Enter')doOpLogin(opPw.value,msg)});
-  const note=el('p','desc','가입·로그인 없이 들어가요. 들어갈 때마다 닉네임이 국단이○○○○로 무작위로 정해지고, 글을 올릴 때마다 또 바뀌어요.');note.style.marginTop='12px';
+  const note=el('p','desc',EN_('note'));note.style.marginTop='12px';
   c.append(f,go,msg,note,opBox);
-  c.append(btn('linkbtn','운영진이신가요?',()=>{opBox.hidden=!opBox.hidden;if(!opBox.hidden)opPw.focus()}),btn('linkbtn','사이트 사용설명서 보기',()=>goRoute('guide')));
+  c.append(btn('linkbtn',EN_('admin'),()=>{opBox.hidden=!opBox.hidden;if(!opBox.hidden)opPw.focus()}),btn('linkbtn',EN_('guide'),()=>goRoute('guide')));
   g.appendChild(c);
   pw.focus();
 }
 function setMsg(m,msg,ok){msg.textContent=m;msg.classList.toggle('ok',!!ok)}
 async function doEnter(pw,msg,b){
-  if(!pw){setMsg('입장 비밀번호를 적어 주세요.',msg);return}
-  setMsg('확인하고 있어요…',msg,true);if(b)b.disabled=true;
+  if(!pw){setMsg(EN_('empty'),msg);return}
+  setMsg(EN_('checking'),msg,true);if(b)b.disabled=true;
   try{
     S.op=null;S.entry=pw;
     const j=await api('enter',{});
-    if(!j.ok){S.entry=null;setMsg('입장 비밀번호가 맞지 않아요.',msg);if(b)b.disabled=false;return}
+    if(!j.ok){S.entry=null;setMsg(EN_('wrong'),msg);if(b)b.disabled=false;return}
     LS.set('kd-entry',pw);LS.del('mj-op');
     S.me={nick:randNick()};
     resetData();loadCache();
