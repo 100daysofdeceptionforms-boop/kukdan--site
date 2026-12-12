@@ -751,7 +751,9 @@ img,video{max-width:100%}
 <script>
 /* 배포한 앱스크립트 웹 앱 주소를 아래 따옴표 안에 붙여넣으세요 */
 const API_URL='https://script.google.com/macros/s/AKfycbzKTEHRUgDKTqIg4woTxNy6ZSrZD7r0G-VD1TBCbxO9mBKHqejbMLRV27l1q8LNMOjDsg/exec';
-const MAX_BODY=280, MAX_COMMENT=200, MAX_INTRO=160;
+const MAX_BODY=280, MAX_BODY_OP=1000, MAX_COMMENT=200, MAX_INTRO=160;
+/* 운영진은 1000자, 그 밖의 국단이는 280자까지 쓸 수 있어요 */
+function maxBody(){return isOp()?MAX_BODY_OP:MAX_BODY}
 const COLORS=['#26324a','#c9a24a','#8a2f3c','#3d6b57','#5b3a6b','#5a6478','#1f4e5f','#7a4b2a','#2f2f38','#9c5a7a'];
 const GIF_MAX=9*1024*1024, VID_MAX=25*1024*1024, IMG_CHARS=900000;
 const PAGE=25, POLL_MS=20000;
@@ -1537,6 +1539,7 @@ const I18N_BUILTIN_TSV=`홈	Home	ホーム	首页
 사진·영상·투표는 그대로 두고 글만 바꿀 수 있어요.	You can change only the text and leave the photos, videos and poll as they are.	写真・動画・投票はそのままにして、文章だけ変更できます。	可以只修改文字，图片、视频和投票保持不变。
 100일의 거짓말 블루레이에 들어갈 특전 아이디어를 익명으로 함께 모으는 수다방이에요. 트위터처럼 글을 쓰고, 답글을 달고, 재게시·인용·투표를 할 수 있어요. 모인 글과 답글은 정리해서 유통사에 전달해요.	A chat room where fans anonymously gather special feature ideas for the 100 Days of Deception Blu-ray. Write posts, reply, repost, quote and vote like on Twitter. The collected posts and replies are organized and passed on to the distributor.	『100日の嘘』ブルーレイに入る特典のアイデアを匿名で一緒に集める掲示板です。Twitterのように投稿したり、返信したり、リポスト・引用・投票したりできます。集まった投稿と返信は整理して配給会社に届けます。	这是一个匿名汇集《百日谎言》蓝光特典创意的交流区。可以像推特一样发帖、回复、转发、引用和投票。收集到的帖子和回复会整理后转交发行方。
 1~280자로 적어 주세요.	Please write 1–280 characters.	1〜280文字で入力してください。	请输入1～280个字符。
+1~1000자로 적어 주세요.	Please write 1–1000 characters.	1〜1000文字で入力してください。	请输入1～1000个字符。
 (내용 없음)	(No content)	（内容なし）	（无内容）
 ⋮ 메뉴	⋮ menu	⋮ メニュー	⋮ 菜单
 … 메뉴: 내 글이면 수정·삭제를 할 수 있어요.	… menu: on your own posts you can edit or delete.	… メニュー：自分の投稿なら編集・削除できます。	… 菜单：自己的帖子可以修改或删除。
@@ -2002,11 +2005,11 @@ async function toggleNotice(p){
 }
 function editPost(p){
   openModal((box,close)=>{
-    const ta=document.createElement('textarea');ta.value=p.body;ta.maxLength=MAX_BODY;ta.rows=4;
-    const cnt=el('span','mu','');const upd=()=>{cnt.textContent=ta.value.length+' / '+MAX_BODY};upd();ta.addEventListener('input',upd);
+    const ta=document.createElement('textarea');ta.value=p.body;ta.maxLength=maxBody();ta.rows=4;
+    const cnt=el('span','mu','');const upd=()=>{cnt.textContent=ta.value.length+' / '+maxBody()};upd();ta.addEventListener('input',upd);
     const save=btn('btn sm','저장',async()=>{
       const body=ta.value.trim();
-      if(body.length>MAX_BODY||(!body&&!(p.imgs&&p.imgs.length)&&!p.poll)){toast('1~280자로 적어 주세요.');return}
+      if(body.length>maxBody()||(!body&&!(p.imgs&&p.imgs.length)&&!p.poll)){toast(isOp()?'1~1000자로 적어 주세요.':'1~280자로 적어 주세요.');return}
       save.disabled=true;
       try{
         const j=await api('edit',{id:p.id,body});
@@ -2089,8 +2092,8 @@ function ringEl(){
   const C=2*Math.PI*10;fg.setAttribute('stroke-dasharray',String(C));fg.setAttribute('stroke-dashoffset',String(C));
   s.append(bg,fg);const n=el('span','n','');w.append(s,n);
   w.set=len=>{
-    const left=MAX_BODY-len;
-    fg.setAttribute('stroke-dashoffset',String(C*(1-Math.min(1,len/MAX_BODY))));
+    const left=maxBody()-len;
+    fg.setAttribute('stroke-dashoffset',String(C*(1-Math.min(1,len/maxBody()))));
     fg.setAttribute('stroke',left<0?'var(--red)':left<=20?'var(--gold2)':'var(--gold)');
     n.textContent=left<=20?String(left):'';
     w.className='ring'+(left<0?' over':left<=20?' warn':'');
@@ -2149,7 +2152,7 @@ function composer(o){
     const len=ta.value.length;
     const pollOk=!st.poll||st.poll.opts.filter(x=>x.trim()).length>=2;
     const has=ta.value.trim()||st.medias.length||st.poll||o.mode==='quote';
-    return len<=MAX_BODY&&has&&pollOk;
+    return len<=maxBody()&&has&&pollOk;
   }
   function paintCount(){ring.set(ta.value.length);send.disabled=!valid();mini.disabled=false}
   function paintTools(){
