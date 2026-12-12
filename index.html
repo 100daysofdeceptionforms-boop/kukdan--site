@@ -1553,7 +1553,14 @@ N : 새 게시물 쓰기	N: write a new post	N：新規投稿を書く	N：写�
 에서 알림을 켜요.	Turn on notifications in	で通知をオンにします。	中开启通知。
 에서 켤 수 있어요.	You can turn it on in	でオンにできます。	中开启。
 올릴 때마다 닉네임이 무작위로 바뀌어요 · 내 글 비밀번호 ✓	Nickname changes randomly with each post · My post password ✓	投稿するたびにニックネームがランダムに変わります · 投稿用パスワード ✓	每次发帖昵称都会随机变化 · 我的帖子密码 ✓
-올릴 때마다 닉네임이 무작위로 바뀌어요 · 처음 올릴 때 내 글 비밀번호를 만들어요	Nickname changes randomly with each post · You'll create your post password the first time you post	投稿するたびにニックネームがランダムに変わります · 初めて投稿するときに投稿用パスワードを作成します	每次发帖昵称都会随机变化 · 首次发帖时创建我的帖子密码`;
+올릴 때마다 닉네임이 무작위로 바뀌어요 · 처음 올릴 때 내 글 비밀번호를 만들어요	Nickname changes randomly with each post · You'll create your post password the first time you post	投稿するたびにニックネームがランダムに変わります · 初めて投稿するときに投稿用パスワードを作成します	每次发帖昵称都会随机变化 · 首次发帖时创建我的帖子密码
+공지	Notice	お知らせ	公告
+📌 공지	📌 Notice	📌 お知らせ	📌 公告
+공지로 고정	Pin as notice	お知らせに固定	设为公告
+공지 해제	Unpin notice	お知らせを解除	取消公告
+공지로 고정했어요.	Pinned as notice.	お知らせに固定しました。	已设为公告。
+공지 고정을 풀었어요.	Notice unpinned.	お知らせの固定を解除しました。	已取消公告。
+운영진 닉네임으로 올라가요	Posting with your admin nickname	運営スタッフのニックネームで投稿されます	将以运营人员昵称发布`;
 (function(){
   const rows=I18N_BUILTIN_TSV.split('\n').map(l=>l.split('\t')).filter(r=>r.length===4);
   ['en','ja','zh'].forEach((lang,i)=>{
@@ -1854,7 +1861,7 @@ function postEl(it,o){
   if(p.locked)return lockedEl(p,it);
   const a=el('article','tw'+(p.pending?' pending':'')+(o.thread?' noline':'')+(o.cls?' '+o.cls:''));a.dataset.pid=p.id;
   if(o.lineTop)a.append(el('div','tline top'));
-  if(it.pinned){const c=el('div','ctx');c.append(ic('pin'),el('span','','고정된 게시물'));a.append(c)}
+  if(it.pinned||p.notice){const c=el('div','ctx');c.append(ic('pin'),el('span','',p.notice?'공지':'고정된 게시물'));a.append(c)}
   else if(it.rtBy){
     const c=el('div','ctx');const s=el('span','notr',it.rtBy+'님이 재게시했어요');
     s.addEventListener('click',ev=>{ev.stopPropagation();goUser(it.rtBy)});c.append(ic('rt'),s);a.append(c);
@@ -1979,12 +1986,19 @@ function toggleMark(p){
 }
 function postMenu(p,anchor){
   const items=[];
+  if(isOp()&&!p.pending)items.push({icon:'pin',label:p.notice?'공지 해제':'공지로 고정',fn:()=>toggleNotice(p)});
   if(p.own)items.push({icon:'pen',label:'수정하기',fn:()=>editPost(p)});
   if(p.mine)items.push({icon:'trash',label:'삭제하기',danger:true,fn:()=>removePost(p)});
   items.push({icon:'link',label:'링크 복사하기',fn:async()=>toast(await copyText(postLink(p.id))?'링크를 복사했어요.':'복사하지 못했어요.')});
   if(p.quotes)items.push({icon:'pen',label:'인용한 게시물 보기',fn:()=>showQuotes(p)});
   if(p.edited)items.push({icon:'clock',label:'수정 기록 보기',fn:()=>showEditHistory(p)});
   menu(anchor,items);
+}
+async function toggleNotice(p){
+  p=cur(p);const to=!p.notice;
+  const j=await api('notice',{id:p.id,pin:to});
+  if(!j||!j.ok){toast('처리하지 못했어요. 다시 해 주세요.');return}
+  p.notice=to;renderAll();toast(to?'공지로 고정했어요.':'공지 고정을 풀었어요.');
 }
 function editPost(p){
   openModal((box,close)=>{
@@ -2105,7 +2119,7 @@ function composer(o){
   const ta=document.createElement('textarea');ta.rows=1;ta.maxLength=500;
   ta.placeholder=o.mode==='reply'?'답글을 게시하세요':o.mode==='quote'?'의견을 덧붙여 주세요':'어떤 특전 아이디어가 떠올랐나요?';
   ta.value=st.text;ta.setAttribute('aria-label',ta.placeholder);
-  const visb=btn('visbtn','',()=>{if(!hasKey())keyModal(null,paintVis)});
+  const visb=btn('visbtn','',()=>{if(!isOp()&&!hasKey())keyModal(null,paintVis)});
   const prev=el('div','cprev');
   const pollW=el('div','');
   const qprev=o.mode==='quote'&&o.target?el('div','qprev'):null;if(qprev)qprev.append(quoteEl(o.target.id,true));
@@ -2113,6 +2127,7 @@ function composer(o){
   const ring=ringEl();
   const send=btn('btn sm',o.mode==='reply'?'답글':'게시하기',()=>submit());
   const mini=btn('btn sm cmini',o.mode==='reply'?'답글':'게시하기',()=>{expand();ta.focus()});
+  const tPin=btn('tool pinbtn','',()=>{st.pin=!st.pin;paintTools()});tPin.textContent='📌 공지';tPin.title='공지로 고정해서 올리기';tPin.hidden=!isOp();
   const tImg=btn('tool','',()=>addImages());tImg.title='사진 (최대 4장)';tImg.setAttribute('aria-label','사진 추가');tImg.append(ic('image'));
   const tVid=btn('tool','',()=>addMotion());tVid.title='움짤(GIF)·영상';tVid.setAttribute('aria-label','움짤이나 영상 추가');tVid.append(ic('film'));
   const tPoll=btn('tool','',()=>{st.poll=st.poll?null:{opts:['',''],days:1};paintPoll();paintTools();if(st.poll){const i=pollW.querySelector('input');if(i)i.focus()}});tPoll.title='투표';tPoll.setAttribute('aria-label','투표 만들기');tPoll.append(ic('poll'));
@@ -2121,14 +2136,14 @@ function composer(o){
     EMOJI.forEach(e=>g.append(btn('',e,()=>{insertAt(e);closePop()})));
     popAt(b,g);
   });tEmo.title='이모지';tEmo.setAttribute('aria-label','이모지');tEmo.append(ic('smile'));
-  bar.append(tImg,tVid,tPoll,tEmo,el('span','sp'),ring,el('span','vsep'),send);
+  bar.append(tPin,tImg,tVid,tPoll,tEmo,el('span','sp'),ring,el('span','vsep'),send);
   if(o.mode==='reply'&&o.inline&&o.target){const rt=el('div','replyto');rt.append(el('span','lk notr',o.target.nick),' 님에게 보내는 답글');rt.className='replyto rtt';rt.hidden=!!o.compact;col.append(rt)}
   col.append(ta,prev,pollW);if(qprev)col.append(qprev);col.append(visb,bar);
   row.append(lc,col,mini);root.append(row);
 
   function expand(){if(root.classList.contains('compact')){root.classList.remove('compact');const rt=col.querySelector('.rtt');if(rt)rt.hidden=false}}
   ta.addEventListener('focus',expand);
-  function paintVis(){visb.textContent='';visb.append(ic(hasKey()?'check':'lock'),el('span','',hasKey()?'올릴 때마다 닉네임이 무작위로 바뀌어요 · 내 글 비밀번호 ✓':'올릴 때마다 닉네임이 무작위로 바뀌어요 · 처음 올릴 때 내 글 비밀번호를 만들어요'))}
+  function paintVis(){visb.textContent='';if(isOp()){visb.append(ic('check'),el('span','','운영진 닉네임으로 올라가요'));return}visb.append(ic(hasKey()?'check':'lock'),el('span','',hasKey()?'올릴 때마다 닉네임이 무작위로 바뀌어요 · 내 글 비밀번호 ✓':'올릴 때마다 닉네임이 무작위로 바뀌어요 · 처음 올릴 때 내 글 비밀번호를 만들어요'))}
   function autosize(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,window.innerHeight*0.6)+'px'}
   function valid(){
     const len=ta.value.length;
@@ -2138,6 +2153,7 @@ function composer(o){
   }
   function paintCount(){ring.set(ta.value.length);send.disabled=!valid();mini.disabled=false}
   function paintTools(){
+    tPin.hidden=!isOp();tPin.classList.toggle('on',!!st.pin);
     const motion=st.medias.some(m=>m.kind!=='image');
     tImg.disabled=motion||st.medias.length>=4||!!st.poll;
     tVid.disabled=st.medias.length>0||!!st.poll;
@@ -2247,15 +2263,15 @@ function composer(o){
   ta.addEventListener('paste',async ev=>{const items=[...(ev.clipboardData&&ev.clipboardData.files||[])].filter(f=>/^image\/(png|jpeg|webp)/.test(f.type));if(!items.length)return;ev.preventDefault();for(const f of items){if(st.medias.length>=4)break;const b=await shrinkImage(f).catch(()=>null);if(b)st.medias.push({data:b,mime:'image/jpeg',prev:'data:image/jpeg;base64,'+b,kind:'image'})}paintPrev();paintTools()});
 
   function reset(){
-    ta.value='';st.medias=[];st.poll=null;
+    ta.value='';st.medias=[];st.poll=null;st.pin=false;
     if(o.mode==='new'&&o.inline){S.draft='';LS.del('mj-draft')}
     paintPrev();paintPoll();paintTools();autosize();
     if(o.compact){root.classList.add('compact');const rt=col.querySelector('.rtt');if(rt)rt.hidden=true;ta.blur()}
   }
   async function submit(){
     if(!valid())return;
-    if(!hasKey()){keyModal('글이나 답글을 올리려면 먼저 내 글 비밀번호를 만들어 주세요. 이 비밀번호로 내가 쓴 글을 모아 보고 고치거나 지울 수 있어요.',()=>{paintVis();submit()});return}
-    const snap={text:ta.value,medias:st.medias.slice(),poll:st.poll?{opts:st.poll.opts.slice(),days:st.poll.days}:null,vis:st.vis};
+    if(!isOp()&&!hasKey()){keyModal('글이나 답글을 올리려면 먼저 내 글 비밀번호를 만들어 주세요. 이 비밀번호로 내가 쓴 글을 모아 보고 고치거나 지울 수 있어요.',()=>{paintVis();submit()});return}
+    const snap={text:ta.value,medias:st.medias.slice(),poll:st.poll?{opts:st.poll.opts.slice(),days:st.poll.days}:null,vis:st.vis,pin:!!st.pin};
     reset();
     if(o.onDone)o.onDone();
     const r=await submitPost(snap,o);
@@ -2284,7 +2300,7 @@ async function submitPost(st,o){
   if(tg&&o.mode==='reply')tg.replies=(tg.replies||0)+1;
   if(tg&&o.mode==='quote')tg.quotes=(tg.quotes||0)+1;
   softFeeds(true);if(tg)patchAll(tg.id);
-  const req={body};
+  const req={body};if(isOp()&&st.pin)req.pin=true;
   if(tmp.parent)req.parent=tmp.parent;if(tmp.quote)req.quote=tmp.quote;if(pollReq)req.poll=pollReq;
   if(st.medias.length)req.medias=st.medias.map(m=>({data:m.data,mime:m.mime}));
   try{
@@ -2539,7 +2555,7 @@ function timeline(filter,keepMuted){
   };
   D.posts.forEach(p=>{if(p.parent||(!keepMuted&&isMuted(p.nick)))return;if(filter&&!filter(p.nick))return;add(p,p.createdAt)});
   D.rts.forEach(r=>{const p=BY[r.id];if(!p||p.locked)return;if(!keepMuted&&(isMuted(r.nick)||isMuted(p.nick)))return;if(filter&&!filter(r.nick))return;add(p,r.at,r.nick)});
-  return items.filter(Boolean).sort((a,b)=>b.t-a.t);
+  return items.filter(Boolean).sort((a,b)=>((b.p.notice?1:0)-(a.p.notice?1:0))||(b.t-a.t));
 }
 function hotScore(p){
   const h=Math.max(0,(Date.now()-tsOf(p.createdAt))/36e5);
@@ -2558,8 +2574,7 @@ function buildHome(v){
   rgt.append(live,rb);
   setTop({title:'홈',right:rgt,tabs:[['new','최신'],['hot','인기']],active:S.homeTab,onTab:k=>{S.homeTab=k;LS.set('mj-htab',k);S.shown[location.hash]=0;renderRoute();window.scrollTo(0,0)}});
   const ib=installBar();if(ib)v.append(ib);
-  if(canAct())v.append(composer({mode:'new'}));
-  else if(isOp()){const n=el('div','mutedbar');n.append(el('span','','운영진은 글을 쓰지 않고 지켜보는 역할이에요. 문제가 있는 글은 … 메뉴에서 지울 수 있어요.'));v.append(n)}
+  if(canAct()||isOp())v.append(composer({mode:'new'}));
   const f=el('div','feed');v.append(f);
   const empty={new:{title:'수다방에 오신 걸 환영해요!',text:'아직 올라온 글이 없어요. 첫 아이디어를 남겨 주세요.'},
     hot:{title:'아직 인기 글이 없어요',text:'마음에 들어요와 재게시를 많이 받은 글이 여기 올라와요.'}}[S.homeTab]||{};
