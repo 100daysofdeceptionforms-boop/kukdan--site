@@ -283,7 +283,7 @@ body.gated .app,body.gated .tabbar,body.gated .fab{display:none!important}
 .composer.modalc{border:0;padding:0}
 .crow{display:flex;gap:12px}
 .ccol{flex:1;min-width:0}
-.ccol textarea{width:100%;resize:none;background:none;border:0;outline:0;font-size:20px;line-height:1.45;padding:8px 0 4px;min-height:52px;max-height:60vh;overflow:auto;color:var(--tx)}
+.ccol textarea{width:100%;resize:none;background:none;border:0;outline:0;font-size:20px;line-height:1.45;padding:8px 0 4px;min-height:76px;max-height:60vh;overflow:auto;color:var(--tx)}
 .ccol textarea::placeholder{color:var(--mu)}
 .composer.compact textarea{font-size:var(--fs);min-height:40px;padding-top:8px}
 .composer.compact .cbar,.composer.compact .visbtn{display:none}
@@ -1029,6 +1029,7 @@ let I18N={cache:LS.get('mj-i18n5')||{},busy:{},timer:null,mo:null};
 S.lang=LS.get('mj-lang')||'ko';
 function needsTr(m){return /[가-힣]/.test(m)&&(m.length>=2||trOf(m)!==undefined)}
 const PAT_TR=[
+ [/^(.+?)님이 재게시했어요$/,{en:'$1 reposted',ja:'$1がリポストしました',zh:'$1转发了'}],
  [/^방금$/,{en:'Just now',ja:'たった今',zh:'刚刚'}],
  [/^(\d+)분$/,{en:'$1m',ja:'$1分',zh:'$1分钟'}],
  [/^(\d+)시간$/,{en:'$1h',ja:'$1時間',zh:'$1小时'}],
@@ -3164,7 +3165,7 @@ async function doEnter(pw,msg,b){
     resetData();loadCache();
     toast(S.me.nick+'님, 환영해요! 오늘의 닉네임이에요.');
     if(!location.hash||location.hash==='#guide')location.hash='#home';
-    renderAll();liveTick(1500);
+    renderAll();scheduleI18n();liveTick(1500);
   }catch(e){S.entry=null;if(b)b.disabled=false;setMsg(e.message==='config'?'설정 파일에 웹 앱 주소를 먼저 넣어 주세요.':'연결을 확인하고 다시 해 주세요.',msg)}
 }
 async function doOpLogin(pw,msg){
